@@ -13,7 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Zap } from "lucide-react";
+import { Zap, Loader2 } from "lucide-react";
 import { motion } from "framer-motion";
 
 interface FormData {
@@ -330,7 +330,7 @@ export function FitnessForm({ onSubmit, isLoading = false }: FitnessFormProps) {
                   >
                     {isLoading ? (
                       <div className="flex items-center gap-2">
-                        <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                        <Loader2 className="w-4 h-4 animate-spin" />
                         Generating...
                       </div>
                     ) : (

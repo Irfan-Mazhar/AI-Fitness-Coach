@@ -148,7 +148,7 @@ export function DashboardView({ userData, planData, onRegenerate }: DashboardVie
           </div>
 
           {/* Sidebar - Hidden on Print */}
-          <div className="lg:col-span-1 no-print">
+          <div className="lg:col-span-1 no-print ">
             <motion.div initial={{ opacity: 0, x: 50 }} whileInView={{ opacity: 1, x: 0 }} transition={{ type:'spring', stiffness:200, damping:50  }} viewport={{once:true}}>
               <Card className="glass border-white/20 dark:border-white/10 p-6 sticky top-24">
                 <h3 className="text-lg font-semibold text-foreground mb-6">Quick Actions</h3>
