@@ -2,44 +2,51 @@ import { google } from '@ai-sdk/google';
 import { generateObject } from 'ai';
 import { z } from 'zod';
 
+export const maxDuration = 60;
+
 export async function POST(req: Request) {
-    console.log("API Key exists?", !!process.env.GOOGLE_GENERATIVE_AI_API_KEY);
   try {
     const { userStats } = await req.json();
 
-    // This forces the AI to ONLY return structured JSON data
     const result = await generateObject({
-      model: google('gemini-2.5-flash'),
+      // Use the model that worked for you (flash-latest or gemini-pro)
+      model: google('gemini-2.5-flash'), 
       schema: z.object({
-        workoutPlan: z.array(z.object({
-          day: z.string(),
-          exercises: z.array(z.object({
-            name: z.string(),
-            sets: z.string(),
-            reps: z.string(),
-          })),
+        workout: z.array(z.object({
+          title: z.string(),
+          sets: z.string(),
+          reps: z.string(),
+          rest: z.string(),
         })),
-        dietPlan: z.array(z.object({
-          meal: z.string(),
-          food: z.string(),
-          calories: z.string(),
-          protein: z.string(),
+        diet: z.array(z.object({
+          name: z.string(),
+          type: z.string(),
+          calories: z.number(),
+          protein: z.number(),
         })),
-        motivation: z.string(),
+        // NEW: AI Tips Section
+        tips: z.object({
+            posture: z.string().describe("Specific posture advice for their workout"),
+            lifestyle: z.string().describe("Lifestyle tip based on their stress level"),
+            motivation: z.string().describe("A short punchy quote"),
+        })
       }),
       prompt: `
-        You are an elite fitness trainer. Create a personalized plan for this user:
+        Generate a personalized fitness plan for this user:
         ${JSON.stringify(userStats)}
         
-        - Workout: Create a split (e.g., Push/Pull/Legs) if they are advanced, or Full Body if beginner.
-        - Diet: Match their dietary preference (Veg/Non-Veg).
-        - Motivation: A short, punchy quote suitable for their goal.
+        Key Requirements:
+        1. Workout: Create 4-6 exercises. If they have medical issues (${userStats.medicalHistory}), ADJUST the exercises to be safe (e.g., no heavy spinal loading for back pain).
+        2. Diet: Create 4 distinct meals matching their preference (${userStats.dietaryPreference}).
+        3. Tips: 
+           - Give a specific posture tip for one of the exercises.
+           - Give a lifestyle tip to help manage their stress level (${userStats.stressLevel}).
       `,
     });
 
     return result.toJsonResponse();
   } catch (error) {
-    console.error(error);
-    return new Response("Failed to generate plan", { status: 500 });
+    console.error('AI Generation Error:', error);
+    return new Response(JSON.stringify({ error: 'Failed to generate plan' }), { status: 500 });
   }
 }
