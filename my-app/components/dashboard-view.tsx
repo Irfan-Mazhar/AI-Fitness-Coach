@@ -90,7 +90,7 @@ export function DashboardView({ userData, planData, onRegenerate }: DashboardVie
         <div className='grid grid-cols-1 md:grid-cols-2 gap-6 mb-8'>
 
         <motion.div 
-          initial={{ opacity: 0, scale: 0.9, x: -450 }} // Start slightly smaller & lower
+          initial={{ opacity: 0, scale: 0.9, x: -250 }} // Start slightly smaller & lower
           whileInView={{ opacity: 1, scale: 1, x: 0 }} // Animate to normal when seen
   transition={{ 
     type: "spring", 
@@ -110,7 +110,7 @@ export function DashboardView({ userData, planData, onRegenerate }: DashboardVie
                 </div>
             </Card>
         </motion.div>
-        <motion.div initial={{ opacity: 0, scale: 0.9, x: 450 }} // Start slightly smaller & lower
+        <motion.div initial={{ opacity: 0, scale: 0.9, x: 250 }} // Start slightly smaller & lower
   whileInView={{ opacity: 1, scale: 1, x: 0 }} // Animate to normal when seen
   transition={{ 
     type: "spring", 
