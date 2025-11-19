@@ -215,4 +215,7 @@ body {
     transition: none !important;
     animation: none !important;
   }
+  iframe, #loom-companion-mv3, loom-container {
+    display: none !important;
+  }
 }
