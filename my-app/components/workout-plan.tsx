@@ -77,7 +77,7 @@ export function WorkoutPlan({ data }: { data: any[] }) {
 
                 <Button 
                   size="sm" 
-                  onClick={() => playExerciseAudio(`${exercise.name || exercise.title}. Do ${exercise.sets} sets.`)} 
+                  onClick={() => playExerciseAudio(`${exercise.name || exercise.title}. Do ${exercise.reps} reps for ${exercise.sets} sets and take a break of ${exercise.rest} after each set.`)} 
                   className="hover:cursor-pointer hover:opacity-90 gradient-primary text-white gap-2 w-full md:w-auto no-print"
                 >
                   <Play className="w-3 h-3" /> Play Guide

@@ -208,4 +208,11 @@ body {
   /* Ensure grid layout works */
   .print\:block { display: block !important; }
   .print\:hidden { display: none !important; }
+  * {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
 }

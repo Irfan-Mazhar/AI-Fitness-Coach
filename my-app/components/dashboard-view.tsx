@@ -49,7 +49,7 @@ export function DashboardView({ userData, planData, onRegenerate }: DashboardVie
       textToRead = `Here is your diet plan. ` + 
                    meals.map((e: any) => `For ${e.type || e.meal}, have ${e.name || e.food}`).join('. ');
     }
-    textToRead += ` Remember: ${tips.motivation}`;
+    textToRead += `. Remember: ${tips.motivation}`;
     
     const utterance = new SpeechSynthesisUtterance(textToRead);
     
@@ -67,7 +67,7 @@ export function DashboardView({ userData, planData, onRegenerate }: DashboardVie
   return (
     <div className="min-h-screen gradient-subtle">
       {/* Header - Sticky only on screen, not print */}
-      <div className="glass border-b border-white/20 dark:border-white/10 sticky top-0 z-40 no-print">
+      <div className="glass border-b border-white/20 dark:border-white/10  top-0 z-40 no-print">
         <div className="max-w-6xl mx-auto px-4 py-8">
           <h1 className="text-3xl font-bold text-foreground mb-2">Welcome, {userData.name}!</h1>
           <p className="text-muted-foreground italic">"{tips.motivation}"</p>
@@ -84,19 +84,21 @@ export function DashboardView({ userData, planData, onRegenerate }: DashboardVie
           <p className="text-lg italic text-gray-700 border-l-4 border-pink-500 pl-4 inline-block">"{tips.motivation}"</p>
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 py-8">
+      <div className="max-w-6xl mx-auto px-4 py-8 ">
         
         {/* Tips Section */}
+        <div className='grid grid-cols-1 md:grid-cols-2 gap-6 mb-8'>
+
         <motion.div 
-          initial={{ opacity: 0, scale: 0.9, y: 50 }} // Start slightly smaller & lower
-  whileInView={{ opacity: 1, scale: 1, y: 0 }} // Animate to normal when seen
+          initial={{ opacity: 0, scale: 0.9, x: -450 }} // Start slightly smaller & lower
+          whileInView={{ opacity: 1, scale: 1, x: 0 }} // Animate to normal when seen
   transition={{ 
     type: "spring", 
     stiffness: 200, 
     damping: 50, 
   }}
   viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8"
+          className=""
         >
             <Card className="p-6 glass border-l-4 border-l-purple-500 shadow-sm break-inside-avoid">
                 <div className="flex items-start gap-3">
@@ -107,6 +109,16 @@ export function DashboardView({ userData, planData, onRegenerate }: DashboardVie
                     </div>
                 </div>
             </Card>
+        </motion.div>
+        <motion.div initial={{ opacity: 0, scale: 0.9, x: 450 }} // Start slightly smaller & lower
+  whileInView={{ opacity: 1, scale: 1, x: 0 }} // Animate to normal when seen
+  transition={{ 
+    type: "spring", 
+    stiffness: 200, 
+    damping: 50, 
+  }}
+  viewport={{ once: true }}
+          className="">
             <Card className="p-6 glass border-l-4 border-l-blue-500 shadow-sm break-inside-avoid">
                 <div className="flex items-start gap-3">
                     <Sparkles className="w-24 h-6 text-blue-500 mt-1" />
@@ -117,6 +129,7 @@ export function DashboardView({ userData, planData, onRegenerate }: DashboardVie
                 </div>
             </Card>
         </motion.div>
+  </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
           <div className="lg:col-span-3">
@@ -149,8 +162,8 @@ export function DashboardView({ userData, planData, onRegenerate }: DashboardVie
 
           {/* Sidebar - Hidden on Print */}
           <div className="lg:col-span-1 no-print ">
-            <motion.div initial={{ opacity: 0, x: 50 }} whileInView={{ opacity: 1, x: 0 }} transition={{ type:'spring', stiffness:200, damping:50  }} viewport={{once:true}}>
-              <Card className="glass border-white/20 dark:border-white/10 p-6 sticky top-24">
+            <motion.div initial={{ opacity: 0, x: 50 }} whileInView={{ opacity: 1, x: 0 }} transition={{ type:'spring', stiffness:200, damping:50  }} viewport={{once:true}} className='sticky top-8'>
+              <Card className="glass border-white/20 dark:border-white/10 p-6 ">
                 <h3 className="text-lg font-semibold text-foreground mb-6">Quick Actions</h3>
                 <div className="space-y-3">
                   <Button onClick={handlePrint} className="hover:cursor-pointer w-full gradient-primary hover:opacity-90 text-white flex items-center justify-center gap-2 shadow-lg">

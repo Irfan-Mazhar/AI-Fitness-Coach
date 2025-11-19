@@ -87,7 +87,7 @@ export default function Home() {
   if (!isLoaded) return null;
 
   return (
-    <main className="min-h-screen bg-background overflow-x-hidden">
+    <main className="min-h-screen bg-background ">
       <AnimatePresence mode="wait">
         {!formSubmitted ? (
           <motion.div
