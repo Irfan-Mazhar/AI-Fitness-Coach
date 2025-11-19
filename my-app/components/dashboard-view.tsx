@@ -11,6 +11,8 @@ import {
   Lightbulb,
   Sparkles,
   Square,
+  Loader2,
+  ChevronLeft,
 } from "lucide-react";
 import { WorkoutPlan } from "./workout-plan";
 import { DietPlan } from "./diet-plan";
@@ -23,12 +25,18 @@ interface DashboardViewProps {
   userData: any;
   planData: any;
   onRegenerate: () => void;
+  isLoading: boolean,
+  onReset: () => void;
+
 }
+
 
 export function DashboardView({
   userData,
   planData,
   onRegenerate,
+  isLoading,
+  onReset
 }: DashboardViewProps) {
   const [activeTab, setActiveTab] = useState("workout");
   const [isSpeaking, setIsSpeaking] = useState(false);
@@ -268,11 +276,27 @@ export function DashboardView({
                     )}
                     {isSpeaking ? "Stop Reading" : "Listen to Plan"}
                   </Button>
-                  <Button
-                    onClick={onRegenerate}
+                  <Button 
+                    onClick={onRegenerate} 
+                    disabled={isLoading}
                     className="hover:cursor-pointer w-full glass border-white/20 dark:border-white/10 text-foreground hover:bg-white/20 dark:hover:bg-white/10 flex items-center justify-center gap-2"
                   >
-                    <RotateCcw className="w-4 h-4" /> Regenerate
+                    {isLoading ? (
+                         <Loader2 className="w-4 h-4 animate-spin" />
+                    ) : (
+                         <RotateCcw className="w-4 h-4" />
+                    )}
+                    {isLoading ? "Creating New..." : "Regenerate"}
+                  </Button>
+                  <Button 
+                    onClick={onReset} 
+                    disabled={isLoading}
+                    className="hover:cursor-pointer w-full glass border-white/20 dark:border-white/10 text-foreground hover:bg-white/20 dark:hover:bg-white/10 flex items-center justify-center gap-2"
+                  >
+                   
+                         <ChevronLeft className="w-4 h-4" />
+            
+                    Go Back
                   </Button>
                 </div>
                 <div className="mt-8 pt-6 border-t border-white/10">

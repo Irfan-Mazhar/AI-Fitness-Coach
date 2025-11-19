@@ -74,7 +74,51 @@ export default function Home() {
     }
   }
 
+  const generatePlan = async (data: FormData) => {
+    setIsLoading(true)
+    try {
+      const response = await fetch('/api/generate', {
+        method: 'POST',
+        body: JSON.stringify({ userStats: data }),
+        headers: { 'Content-Type': 'application/json' }
+      })
+      
+      // Parse JSON regardless of success/failure to get the message
+      const jsonResponse = await response.json();
+
+      if (!response.ok) {
+        throw new Error(jsonResponse.error || 'Failed to generate');
+      }
+      
+      setPlanData(jsonResponse)
+      setFormSubmitted(true)
+
+      // Save to persistence
+      localStorage.setItem('fitnessApp_data', JSON.stringify({
+        userData: data,
+        planData: jsonResponse
+      }))
+
+    } catch (error: any) {
+      console.error("Generation Error:", error)
+      alert(`Error: ${error.message || "Something went wrong."}`)
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
   const handleRegenerate = () => {
+    if (userData) {
+       if (confirm("Generate a fresh plan using your current settings?")) {
+          generatePlan(userData)
+       }
+    } else {
+       alert("No user data found. Please start over.")
+       handleReset()
+    }
+  }
+
+  const handleReset = () => {
     if (confirm("Are you sure? This will clear your current plan.")) {
         setFormSubmitted(false)
         setPlanData(null)
@@ -110,7 +154,9 @@ export default function Home() {
             <DashboardView 
               userData={userData} 
               planData={planData} 
-              onRegenerate={handleRegenerate} 
+              onRegenerate={handleRegenerate}
+              isLoading={isLoading} 
+              onReset={handleReset}
             />
           </motion.div>
         )}
